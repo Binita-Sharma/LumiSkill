@@ -1,5 +1,7 @@
+import { getSubjectsFor } from '../../data/subjectsData'
+
 function StepFavouriteSubjects({ data, updateData, onNext, onBack }) {
-  const allSubjects = data.subjects || []
+  const allSubjects = getSubjectsFor(data.board, data.studentClass)
   const favourites = data.favouriteSubjects || []
   const maxFavourites = 3
 
@@ -7,7 +9,7 @@ function StepFavouriteSubjects({ data, updateData, onNext, onBack }) {
     if (favourites.includes(subject)) {
       updateData({ favouriteSubjects: favourites.filter((s) => s !== subject) })
     } else {
-      if (favourites.length >= maxFavourites) return // block selecting more than 3
+      if (favourites.length >= maxFavourites) return
       updateData({ favouriteSubjects: [...favourites, subject] })
     }
   }
@@ -47,10 +49,7 @@ function StepFavouriteSubjects({ data, updateData, onNext, onBack }) {
       <p className="text-xs text-gray-400 mb-4">{favourites.length}/{maxFavourites} selected</p>
 
       <div className="flex gap-3">
-        <button
-          onClick={onBack}
-          className="w-1/3 border border-gray-300 text-gray-600 font-semibold py-3 rounded-lg hover:bg-gray-50 transition"
-        >
+        <button onClick={onBack} className="w-1/3 border border-gray-300 text-gray-600 font-semibold py-3 rounded-lg hover:bg-gray-50 transition">
           Back
         </button>
         <button

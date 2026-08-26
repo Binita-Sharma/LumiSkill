@@ -26,7 +26,7 @@ function StepBasicInfo({ data, updateData, onNext }) {
         className="w-full border border-gray-300 rounded-lg px-4 py-2 mb-4"
       >
         <option value="">Select your class</option>
-        {[6, 7, 8, 9, 10, 11, 12].map((c) => (
+        {[6, 7, 8, 9, 10].map((c) => (
           <option key={c} value={c}>Class {c}</option>
         ))}
       </select>
@@ -42,9 +42,8 @@ function StepBasicInfo({ data, updateData, onNext }) {
         <option value="">Select your board</option>
         <option value="CBSE">CBSE</option>
         <option value="ICSE">ICSE</option>
-        <option value="State Board">State Board</option>
       </select>
-
+      
       <button
         onClick={onNext}
         disabled={!data.name || !data.studentClass || !data.board}

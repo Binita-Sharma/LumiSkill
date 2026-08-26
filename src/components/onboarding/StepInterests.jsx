@@ -1,8 +1,12 @@
 const interestOptions = [
-  'Cricket / Sports', 'Cooking / Food', 'Drawing / Art', 'Music',
-  'Video Games', 'Technology / Gadgets', 'Reading Stories', 'Movies / TV Shows',
-  'Building Things (DIY)', 'Nature / Animals', 'Dancing', 'Fashion',
-  'Business / Money', 'Helping Others', 'Debating / Public Speaking', 'Science Experiments',
+  'Drawing/designing',
+  'Gaming',
+  'Coding/technology',
+  'Reading',
+  'Sports',
+  'Experiments',
+  'Music',
+  'Building/fixing things',
 ]
 
 function StepInterests({ data, updateData, onNext, onBack }) {
@@ -19,18 +23,18 @@ function StepInterests({ data, updateData, onNext, onBack }) {
   return (
     <div className="max-w-lg mx-auto mt-16 p-8 bg-white rounded-2xl shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">
-        What do you enjoy? 🎯
+        What do you enjoy doing when nobody is forcing you to study? 🎯
       </h2>
-      <p className="text-gray-500 mb-6">
-        Pick a few things you like — we'll use these to explain concepts in ways that make sense to you, and suggest careers you might enjoy.
+      <p className="text-gray-500 mb-6 text-sm">
+        Pick as many as you like — this helps us explain things in ways that make sense to you.
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="space-y-2 mb-6">
         {interestOptions.map((interest) => (
           <button
             key={interest}
             onClick={() => toggleInterest(interest)}
-            className={`px-4 py-2 rounded-full border text-sm font-medium transition ${
+            className={`w-full text-left px-4 py-2 rounded-lg border text-sm font-medium transition ${
               selected.includes(interest)
                 ? 'bg-blue-600 text-white border-blue-600'
                 : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
@@ -50,10 +54,9 @@ function StepInterests({ data, updateData, onNext, onBack }) {
         </button>
         <button
           onClick={onNext}
-          disabled={selected.length === 0}
-          className="w-2/3 bg-blue-600 text-white font-semibold py-3 rounded-lg disabled:bg-gray-300 hover:bg-blue-700 transition"
+          className="w-2/3 bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition"
         >
-          Continue
+          {selected.length === 0 ? 'Nothing, Next' : 'Continue'}
         </button>
       </div>
     </div>

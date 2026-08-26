@@ -1,16 +1,7 @@
-const subjectsByClass = {
-  lower: ['Math', 'Science', 'English', 'Social Studies', 'Hindi'],
-  higher: ['Physics', 'Chemistry', 'Math', 'Biology', 'English', 'Computer Science', 'Economics', 'Business Studies', 'History', 'Political Science'],
-}
-
-function getSubjectOptions(studentClass) {
-  const classNum = parseInt(studentClass)
-  if (classNum >= 6 && classNum <= 8) return subjectsByClass.lower
-  return subjectsByClass.higher
-}
+import { getSubjectsFor } from '../../data/subjectsData'
 
 function StepSubjects({ data, updateData, onNext, onBack }) {
-  const options = getSubjectOptions(data.studentClass)
+  const options = getSubjectsFor(data.board, data.studentClass)
   const selected = data.subjects || []
 
   const toggleSubject = (subject) => {
@@ -24,7 +15,7 @@ function StepSubjects({ data, updateData, onNext, onBack }) {
   return (
     <div className="max-w-md mx-auto mt-20 p-8 bg-white rounded-2xl shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">
-        Pick your subjects 📚
+        Which subjects do you want to learn? 📚
       </h2>
       <p className="text-gray-500 mb-6">Select all that apply.</p>
 

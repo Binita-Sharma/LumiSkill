@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import StepBasicInfo from './StepBasicInfo'
 import StepSubjects from './StepSubjects'
+import StepFavouriteSubjects from './StepFavouriteSubjects'
 import StepLearningStyle from './StepLearningStyle'
 import StepInterests from './StepInterests'
 import StepGoals from './StepGoals'
@@ -14,6 +15,7 @@ function OnboardingFlow() {
     studentClass: '',
     board: '',
     subjects: [],
+    favouriteSubjects: [],
     learningQuizAnswers: {},
     learningStyle: '',
     interests: [],
@@ -28,7 +30,7 @@ function OnboardingFlow() {
   const handleNext = () => setStep((prev) => prev + 1)
   const handleBack = () => setStep((prev) => prev - 1)
 
-  const totalSteps = 5
+  const totalSteps = 6
 
   return (
     <div className="pb-10">
@@ -43,15 +45,18 @@ function OnboardingFlow() {
         <StepSubjects data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
       )}
       {step === 3 && (
-        <StepLearningStyle data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
+        <StepFavouriteSubjects data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
       )}
       {step === 4 && (
-        <StepInterests data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
+        <StepLearningStyle data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
       )}
       {step === 5 && (
+        <StepInterests data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
+      )}
+      {step === 6 && (
         <StepGoals data={data} updateData={updateData} onNext={handleNext} onBack={handleBack} />
       )}
-      {step === 6 && <StepDone data={data} />}
+      {step === 7 && <StepDone data={data} />}
     </div>
   )
 }

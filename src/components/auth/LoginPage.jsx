@@ -25,7 +25,7 @@ function LoginPage() {
       return
     }
 
-    navigate('/welcome')
+    navigate('/')
   }
 
   return (

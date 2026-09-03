@@ -14,20 +14,35 @@ function LoginPage() {
     setError('')
     setLoading(true)
 
-    const { error } = isSignUp
+    const { data, error } = isSignUp
       ? await supabase.auth.signUp({ email, password })
       : await supabase.auth.signInWithPassword({ email, password })
 
-    setLoading(false)
-
     if (error) {
       setError(error.message)
+      setLoading(false)
       return
     }
 
-    navigate('/')
-  }
+    // Check if this user already has a saved profile
+    try {
+      const userId = data.user.id
+      const response = await fetch(`http://localhost:5000/api/profile/${userId}`)
 
+      if (response.ok) {
+        // Profile exists - returning user
+        navigate('/dashboard')
+      } else {
+        // No profile yet - new user
+        navigate('/welcome')
+      }
+    } catch {
+      // If the check itself fails for some reason, safely default to welcome
+      navigate('/welcome')
+    } finally {
+      setLoading(false)
+    }
+  }
   return (
     <div className="max-w-md mx-auto mt-20 p-8 bg-white rounded-2xl shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">Hi kiddo!</h2>

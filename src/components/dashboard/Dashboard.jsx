@@ -37,6 +37,11 @@ function Dashboard() {
     fetchProfile()
   }, [])
 
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    navigate('/login')
+  }
+
   if (loading) {
     return (
       <div className="max-w-2xl mx-auto px-4 pt-20 text-center text-gray-400">
@@ -56,13 +61,21 @@ function Dashboard() {
   return (
     <div className="max-w-2xl mx-auto px-4 pt-10 pb-16">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-800">
-          Hey {profile.name} 👋
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Class {profile.student_class} · {profile.board}
-        </p>
+      <div className="flex justify-between items-start mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">
+            Hey {profile.name} 👋
+          </h1>
+          <p className="text-gray-500 text-sm mt-1">
+            Class {profile.student_class} · {profile.board}
+          </p>
+        </div>
+        <button
+          onClick={handleLogout}
+          className="text-sm text-gray-400 hover:text-red-500 transition"
+        >
+          Logout
+        </button>
       </div>
 
       {/* Career Nudge */}

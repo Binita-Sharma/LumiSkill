@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import { supabase } from '../../lib/supabaseClient'
 
 function SubjectPage() {
   const { subjectName } = useParams()
@@ -12,16 +13,27 @@ function SubjectPage() {
     async function fetchTopics() {
       setLoading(true)
       setError(null)
-      try {
-        // Temporary hardcoded class/board - we'll fix this once we connect real user data
-        const studentClass = '8'
-        const board = 'CBSE'
 
-        const response = await fetch(
-          `http://localhost:5000/api/topics?subject=${encodeURIComponent(subjectName)}&studentClass=${studentClass}&board=${board}`
+      const { data: authData, error: authError } = await supabase.auth.getUser()
+
+      if (authError || !authData?.user) {
+        setError('Please log in again.')
+        setLoading(false)
+        return
+      }
+
+      try {
+        // First get the user's profile to know their real class + board
+        const profileResponse = await fetch(`http://localhost:5000/api/profile/${authData.user.id}`)
+        if (!profileResponse.ok) throw new Error('Failed to fetch profile')
+        const profile = await profileResponse.json()
+
+        // Then fetch topics using their real class + board
+        const topicsResponse = await fetch(
+          `http://localhost:5000/api/topics?subject=${encodeURIComponent(subjectName)}&studentClass=${profile.student_class}&board=${profile.board}`
         )
-        if (!response.ok) throw new Error('Failed to fetch topics')
-        const data = await response.json()
+        if (!topicsResponse.ok) throw new Error('Failed to fetch topics')
+        const data = await topicsResponse.json()
         setTopics(data.topics)
       } catch {
         setError('Could not load topics. Please try again.')
@@ -46,13 +58,8 @@ function SubjectPage() {
 
       <h2 className="text-lg font-semibold text-gray-700 mb-3">Topics</h2>
 
-      {loading && (
-        <p className="text-gray-400 text-sm">Loading topics... 📚</p>
-      )}
-
-      {error && (
-        <p className="text-red-500 text-sm">{error}</p>
-      )}
+      {loading && <p className="text-gray-400 text-sm">Loading topics... 📚</p>}
+      {error && <p className="text-red-500 text-sm">{error}</p>}
 
       {!loading && !error && (
         <div className="grid gap-3">

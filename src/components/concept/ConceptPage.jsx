@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import { supabase } from '../../lib/supabaseClient'
 import ConceptDiagram from './ConceptDiagram'
 
 function ConceptPage() {
@@ -13,17 +14,32 @@ function ConceptPage() {
     async function fetchConcept() {
       setLoading(true)
       setError(null)
+
+      const { data: authData, error: authError } = await supabase.auth.getUser()
+
+      if (authError || !authData?.user) {
+        setError('Please log in again.')
+        setLoading(false)
+        return
+      }
+
       try {
+        // First get the real student profile
+        const profileResponse = await fetch(`http://localhost:5000/api/profile/${authData.user.id}`)
+        if (!profileResponse.ok) throw new Error('Failed to fetch profile')
+        const profile = await profileResponse.json()
+
+        // Then generate the concept using their real profile
         const response = await fetch('http://localhost:5000/api/concept', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             topic: topicName,
             studentProfile: {
-              name: 'Rahul', // temporary hardcoded, we'll fix this once auth data connects
-              interests: ['Sports'],
-              favouriteSubjects: ['Mathematics'],
-              learningStyle: 'visual',
+              name: profile.name,
+              interests: profile.interests,
+              favouriteSubjects: profile.favourite_subjects,
+              learningStyle: profile.learning_style,
             },
           }),
         })
@@ -52,9 +68,7 @@ function ConceptPage() {
         <p className="text-gray-400 text-center py-8">Lumi is thinking of the best way to explain this... 🧠</p>
       )}
 
-      {error && (
-        <p className="text-red-500 text-center py-8">{error}</p>
-      )}
+      {error && <p className="text-red-500 text-center py-8">{error}</p>}
 
       {concept && (
         <>
